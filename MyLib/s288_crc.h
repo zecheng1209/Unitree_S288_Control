@@ -1,3 +1,17 @@
+/**
+ * @file    s288_crc.h
+ * @brief   S288 通信数据帧 CRC32 校验
+ * @author  Cui Yang
+ * @date    2026-12-30
+ * @version 0.3
+ *
+ * @details
+ * 提供 CRC32 查找表和校验值计算函数，按协议规定的字节顺序处理数据。
+ *
+ * @copyright
+ * Copyright (c) 2026 河北科技大学机器人队
+ */
+
 #ifndef S288_CRC_H
 #define S288_CRC_H
 

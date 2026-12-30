@@ -1,9 +1,15 @@
 /**
- * @file s288_protocol.h
- * @brief J288/S288电机驱动 通讯协议&数据包
- * @version 0.1
- * @date 2026-01-28
+ * @file    s288_protocol.h
+ * @brief   J288/S288 电机通信协议
+ * @author  Cui Yang
+ * @date    2026-12-28
+ * @version 0.3
  *
+ * @details
+ * 定义控制帧、反馈帧及参数编码范围，声明电机指令编码和反馈解码接口。
+ *
+ * @copyright
+ * Copyright (c) 2026 河北科技大学机器人队
  */
 
 #ifndef S288_PROTOCOL_H

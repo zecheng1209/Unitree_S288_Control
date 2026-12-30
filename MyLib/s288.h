@@ -1,3 +1,17 @@
+/**
+ * @file    s288.h
+ * @brief   S288 电机控制接口
+ * @author  Cui Yang
+ * @date    2026-12-30
+ * @version 0.3
+ *
+ * @details
+ * 声明电机位置、速度和力矩控制接口，提供反馈数据及 USART6 周期收发任务入口。
+ *
+ * @copyright
+ * Copyright (c) 2026 河北科技大学机器人队
+ */
+
 #ifndef S288_H
 #define S288_H
 
