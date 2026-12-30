@@ -2,14 +2,6 @@
 
 本工程在 STM32F407VET6 上使用 STM32 HAL 和 FreeRTOS，通过 USART6 单线半双工接口控制宇树 S288 电机。应用任务提交一次目标，后台任务持续收发控制帧和反馈帧。当前实例控制一台电机，支持速度、绝对位置、力矩和混合控制。
 
-## 在 Keil 中试运行
-
-1. 打开 [Keil 工程](MDK-ARM/rubbish.uvprojx)。核对 [USART6 配置](Core/Src/usart.c) 和板上的接口电路。PC6 通过 USART6_TX 进行单线收发，串口为 6 Mbps、8N1。接线前请按硬件手册核对电平、供电和引脚。
-2. 在 [s288.h](MyLib/s288.h) 中将 `S288_MOTOR_ID` 设为电机实际 ID（0～14，默认 0）。固定 ID 运行时保持 `S288_TEST_MODE` 为 0。
-3. 固定电机，确认机构有足够的运动空间并准备好断电措施。工程中的 [MotorControl](MyTask/motorControl.c) 还会使能 RobStride 并发送 M2006 控制帧，单独测试 S288 时请隔离无关执行器。
-4. 编译、下载并运行。在 Watch 中添加 `s288_ctrl`、`s288_target` 和 `s288_feedback`。等待应用初始化完成，确认反馈持续更新，且 `correct == 1`、`MError == 0`、`timeout == 0`。
-5. 以低速试转为例，先填写 `s288_ctrl.speed = 0.5` 和 `s288_ctrl.kd = 0.5`，最后写入 `s288_ctrl.command = 1`。观察 `s288_ctrl.result` 和实际速度 `s288_feedback.outputSpd`。示例参数需按机构限制调整。
-6. 要减速至零，将 `speed` 改为 0 并再次写入 `command = 1`。确认机构已停稳且负载有支撑后，写入 `command = -1` 失能。失能后电机不提供制动或保持力矩。
 
 **应用处理请求后会把 `command` 清零，已接受的目标仍会持续生效。** 只修改参数不会更新目标。`result` 为 1 表示已接受，-1 表示拒绝，0 表示初始状态或已请求失能。实际运动状态请查看反馈。
 
