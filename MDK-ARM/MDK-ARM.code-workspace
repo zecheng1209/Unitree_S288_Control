@@ -1,0 +1,14 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "files.associations": {
+            "stdint.h": "c",
+            "robstride2.h": "c"
+        }
+    },
+    "extensions": {}
+}
