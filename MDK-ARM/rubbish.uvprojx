@@ -710,16 +710,6 @@
               <FilePath>..\MyLib\s288.h</FilePath>
             </File>
             <File>
-              <FileName>s288_protocol.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\MyLib\s288_protocol.c</FilePath>
-            </File>
-            <File>
-              <FileName>s288_protocol.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\MyLib\s288_protocol.h</FilePath>
-            </File>
-            <File>
               <FileName>s288_crc.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\MyLib\s288_crc.h</FilePath>

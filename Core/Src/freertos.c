@@ -26,7 +26,6 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "motorControl.h"
-#include "s288.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
